@@ -463,9 +463,14 @@ class Guard {
     const asked = performance.now();
     const ask = () => this.focused().catch(() => null);
     let at = await ask();
-    // Windows ends its reader on Stop, so a new one can still be starting.
-    const starting = !at && this.access.warm?.(signal);
-    if (starting && (await starting)) at = await ask();
+    // Windows ends its reader on Stop, so a new one can still be starting. An app
+    // can also take so long over the first answer that the reader gave up on it.
+    const unanswered = !at;
+    if (unanswered) {
+      const busy = performance.now() - asked > late;
+      const starting = this.access.warm?.(signal);
+      if (starting ? await starting : busy) at = await ask();
+    }
     // A browser can name only its window the first time somebody asks. Another
     // window by then says nothing about this picture.
     for (let i = 0; i < 2 && at?.window && !at.field; i++) {
@@ -484,7 +489,7 @@ class Guard {
       ["clicks", "strokes"].some((k) => now[k] == null || now[k] !== hands[k])
     ) {
       // Nor does anyone know which window it was.
-      if (starting) return null;
+      if (unanswered) return null;
       at.field = null;
     }
     return at;

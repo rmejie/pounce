@@ -739,6 +739,33 @@ test("a reader that is still starting is waited for, unless the person did somet
   }
 });
 
+test("an app that was too busy to say who has the keyboard is asked again", async () => {
+  // Windows gives up on its first look at an app after a while, although the
+  // reader itself is ready.
+  for (const [meanwhile, stops] of [
+    [() => {}, false],
+    // The person did something, so a later answer says nothing about then.
+    [(desk) => desk.clicks++, true],
+    [(desk) => desk.strokes++, true],
+  ]) {
+    const desk = desktop();
+    const { access } = desk.guard;
+    const { focus } = access;
+    let asked = 0;
+    access.focus = async () => {
+      if (asked++) return focus();
+      await new Promise((resolve) => setTimeout(resolve, 450));
+      meanwhile(desk);
+      return null;
+    };
+    await desk.look();
+    desk.draw("video", 20);
+    const keys = desk.guard.before(type, fine);
+    if (stops) await assert.rejects(keys, changed);
+    else await keys;
+  }
+});
+
 test("an app that names the control a moment later is asked again", async () => {
   // A browser can name only its window the first time somebody asks.
   const desk = desktop();
