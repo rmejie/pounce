@@ -8,13 +8,21 @@ Pounce is a small bar that runs your computer for you. Say or type what you want
 
 ## Download
 
-### [⬇ Download Pounce for Windows](https://github.com/rmejie/pounce/releases/download/v0.9.15/Pounce-0.9.15-win-x64-Setup.exe)
+| System | Download | Also |
+| --- | --- | --- |
+| **Windows** 10 and 11 | [**⬇ Setup.exe**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64-Setup.exe) | [ZIP, no install](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64.zip) |
+| **Mac** with an Apple chip | [**⬇ DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.dmg) | [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.zip) |
+| **Mac** with an Intel chip | [**⬇ DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.dmg) | [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.zip) |
+| **Linux** x64 | [**⬇ AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.AppImage) | [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.tar.gz) · [Setup guide](docs/linux.md) |
 
-For 64-bit Windows 10 and 11. No administrator password needed.
+[SHA-256 checksums](https://github.com/rmejie/pounce/releases/download/v1.0.0/SHA256SUMS) · [All releases](https://github.com/rmejie/pounce/releases)
 
-[ZIP, no install](https://github.com/rmejie/pounce/releases/download/v0.9.15/Pounce-0.9.15-win-x64.zip) · [SHA-256 checksums](https://github.com/rmejie/pounce/releases/download/v0.9.15/SHA256SUMS) · [All releases](https://github.com/rmejie/pounce/releases)
+The downloads aren’t signed yet, so your computer may stop them the first time.
 
-The installer isn’t signed yet, so Windows may show **Windows protected your PC**. Choose **More info**, then **Run anyway**. This repository is private, so the links only work when you’re signed in to GitHub with access to it. On a Mac or Linux, [build it from source](#build-from-source).
+- **Windows:** choose **More info**, then **Run anyway**.
+- **Mac:** open Pounce once and close the warning. Then choose **System Settings → Privacy & Security → Open Anyway**.
+
+This repository is private, so the links only work when you’re signed in to GitHub with access to it.
 
 ## Pictures
 

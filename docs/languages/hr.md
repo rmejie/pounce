@@ -16,11 +16,14 @@
 
 ## Preuzimanje i instalacija
 
-[Pounce 0.9.15](https://github.com/rmejie/pounce/releases/tag/v0.9.15) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v0.9.15/SHA256SUMS) · [Izgradnja iz izvornog koda](#build-from-source)
+[Pounce 1.0.0](https://github.com/rmejie/pounce/releases/tag/v1.0.0) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v1.0.0/SHA256SUMS) · [Izgradnja iz izvornog koda](#build-from-source)
 
 | Platforma | Preuzimanje | Instalacija |
 | --- | --- | --- |
-| Windows · x64 | [Setup.exe](https://github.com/rmejie/pounce/releases/download/v0.9.15/Pounce-0.9.15-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v0.9.15/Pounce-0.9.15-win-x64.zip) | Na Windowsima pokreni `Setup.exe`. Ako koristiš ZIP, raspakiraj cijelu mapu i pokreni `Pounce.exe`. |
+| Windows · x64 | [Setup.exe](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64.zip) | Na Windowsima pokreni `Setup.exe`. Ako koristiš ZIP, raspakiraj cijelu mapu i pokreni `Pounce.exe`. |
+| macOS · Apple | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.zip) | [macOS](../../README.md#download) |
+| macOS · Intel | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.zip) | [macOS](../../README.md#download) |
+| Linux · x64 | [**AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.tar.gz) | [Linux](../linux.md) |
 
 Ažuriranja potražite u programskoj traci ili pod **Settings → More → Updates**. Pounce jednom dnevno preuzima nove verzije s GitHuba i instalira ih kad ga zatvorite. Arhivu `tar.gz` ažurirate sami.
 

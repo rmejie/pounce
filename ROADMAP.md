@@ -4,9 +4,9 @@
 
 The [latest release](https://github.com/rmejie/pounce/releases/latest) tells you what you can download. A change merged into `main` can still be waiting for a release.
 
-## Now · 0.9.15 and reliability
+## Now · 1.0.0 and reliability
 
-**0.9.15** types every character on Linux, also those that aren’t on your keyboard, and ChatGPT works even if the Codex on your computer is too old for it. On Windows, you can now keep Pounce to one window, and your AI can pick entries in Settings by name. A key you enter is used even if another one is set on the computer.
+**1.0.0** types every character on Linux, also those that aren’t on your keyboard, and ChatGPT works even if the Codex on your computer is too old for it. On Windows, you can now keep Pounce to one window, and your AI can pick entries in Settings by name. A key you enter is used even if another one is set on the computer.
 
 **0.9.14** sends Google a sharper picture while you talk to Gemini Live, so a spoken request hits a small button more often.
 

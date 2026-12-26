@@ -16,13 +16,16 @@
 
 ## 下載
 
-[Pounce 0.9.15](https://github.com/rmejie/pounce/releases/tag/v0.9.15) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v0.9.15/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Pounce 1.0.0](https://github.com/rmejie/pounce/releases/tag/v1.0.0) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v1.0.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 喺系統匣或者 **Settings → More → Updates** 搵更新。Pounce 每日會喺 GitHub 攞一次新版本，你關閉佢嗰陣就會安裝。`tar.gz` 要自己更新。
 
 | OS | 下載 | 安裝 |
 | --- | --- | --- |
-| Windows · x64 · 0.9.15 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v0.9.15/Pounce-0.9.15-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v0.9.15/Pounce-0.9.15-win-x64.zip) | 執行安裝程式。用 ZIP 嘅話就解壓成個資料夾，再開 `Pounce.exe`。 |
+| Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64.zip) | 執行安裝程式。用 ZIP 嘅話就解壓成個資料夾，再開 `Pounce.exe`。 |
+| macOS · Apple | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.zip) | [macOS](../../README.md#download) |
+| macOS · Intel | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.zip) | [macOS](../../README.md#download) |
+| Linux · x64 | [**AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.tar.gz) | [Linux](../linux.md) |
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 

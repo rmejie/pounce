@@ -16,13 +16,16 @@
 
 ## डाउनलोड
 
-[Pounce 0.9.15](https://github.com/rmejie/pounce/releases/tag/v0.9.15) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v0.9.15/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Pounce 1.0.0](https://github.com/rmejie/pounce/releases/tag/v1.0.0) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v1.0.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 ट्रेमधून किंवा **Settings → More → Updates** मध्ये अपडेट शोधा. Pounce दिवसातून एकदा GitHub वरून नवीन आवृत्त्या आणते आणि तुम्ही ते बंद केल्यावर इंस्टॉल करते. `tar.gz` तुम्ही स्वतः अपडेट करा.
 
 | OS | डाउनलोड | इंस्टॉल करा |
 | --- | --- | --- |
-| Windows · x64 · 0.9.15 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v0.9.15/Pounce-0.9.15-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v0.9.15/Pounce-0.9.15-win-x64.zip) | इंस्टॉलर चालवा. ZIP असल्यास संपूर्ण फोल्डर उघडून `Pounce.exe` चालवा. |
+| Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64.zip) | इंस्टॉलर चालवा. ZIP असल्यास संपूर्ण फोल्डर उघडून `Pounce.exe` चालवा. |
+| macOS · Apple | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.zip) | [macOS](../../README.md#download) |
+| macOS · Intel | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.zip) | [macOS](../../README.md#download) |
+| Linux · x64 | [**AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.tar.gz) | [Linux](../linux.md) |
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 

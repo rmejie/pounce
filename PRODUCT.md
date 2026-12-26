@@ -4,7 +4,7 @@ Everything Pounce does, in one place: what each feature is for, how it behaves, 
 
 It’s written for someone who joined today. You don’t need to know the code to follow it. If you do want the code, every feature ends with the files and tests behind it.
 
-This guide describes **Pounce 0.9.15**.
+This guide describes **Pounce 1.0.0**.
 
 **On this page**
 

@@ -1,12 +1,72 @@
-name: Build Linux downloads and Windows servers
+name: Build Mac and Linux downloads and Windows servers
 on:
   workflow_dispatch:
+    inputs:
+      platform:
+        description: What to build
+        type: choice
+        options: [all, mac, linux, windows-servers]
+        default: all
 
 permissions:
   contents: read
 
 jobs:
+  # Without a Developer ID certificate these are signed ad hoc, so macOS asks
+  # before it opens them. A certificate and notarization would end that.
+  mac:
+    if: inputs.platform == 'all' || inputs.platform == 'mac'
+    name: Mac · ${{ matrix.arch }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: macos-latest, arch: arm64 }
+          - { os: macos-15-intel, arch: x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 24
+      - run: node scripts/check-lockfile.js
+      - run: npm ci --ignore-scripts
+      - run: npm run check
+      - run: npm run servers
+      - name: Package the disk image and ZIP
+        run: npx electron-builder --mac dmg zip --${{ matrix.arch }} --publish never --config.mac.identity=-
+      - name: Check the app inside both files
+        run: |
+          version=$(node -p 'require("./package.json").version')
+          name="dist/Pounce-$version-mac-${{ matrix.arch }}"
+          ditto -x -k "$name.zip" "$RUNNER_TEMP/zip"
+          hdiutil attach "$name.dmg" -nobrowse -readonly -mountpoint "$RUNNER_TEMP/dmg"
+          for app in "$RUNNER_TEMP/zip/Pounce.app" "$RUNNER_TEMP/dmg/Pounce.app"; do
+            codesign --verify --deep --strict --verbose=1 "$app"
+            codesign --display --entitlements - --xml "$app" | grep -q com.apple.security.device.audio-input
+            test "$(/usr/libexec/PlistBuddy -c 'Print :CFBundleShortVersionString' "$app/Contents/Info.plist")" = "$version"
+          done
+          hdiutil detach "$RUNNER_TEMP/dmg"
+          app="$RUNNER_TEMP/zip/Pounce.app"
+          npm run test:whisper -- "$app/Contents/Resources/whisper"
+          npm run test:llama -- "$app/Contents/Resources/llama"
+          "$app/Contents/MacOS/Pounce" --user-data-dir="$RUNNER_TEMP/profile" &
+          sleep 20
+          kill $!
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: mac-${{ matrix.arch }}
+          retention-days: 7
+          compression-level: 0
+          if-no-files-found: error
+          path: |
+            dist/*.dmg
+            dist/*.zip
   linux:
+    if: inputs.platform == 'all' || inputs.platform == 'linux'
     runs-on: ubuntu-22.04
     timeout-minutes: 15
     steps:
@@ -47,6 +107,7 @@ jobs:
   # The Windows app is packaged and signed elsewhere, but its speech and vision
   # servers can only be compiled on Windows.
   windows-servers:
+    if: inputs.platform == 'all' || inputs.platform == 'windows-servers'
     runs-on: windows-latest
     timeout-minutes: 45
     steps:
