@@ -59,7 +59,7 @@ npm run test:understanding
 npm run test:understanding -- calendar find
 ```
 
-[25 tasks](../scripts/understanding-apps.js) run in 16 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://learn.chatgpt.com/docs/features/skydive) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production ChatGPT connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. Pounce’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
+[27 tasks](../scripts/understanding-apps.js) run in 16 small stand-in apps, one at a time in a hidden Electron window. They follow what people ask [Skydive](https://learn.chatgpt.com/docs/features/skydive) for, such as writing an email, formatting a sheet, sorting files or being shown how something works. Some requests contain a word that speech recognition got wrong, such as “undue” for “undo”, and some are corrected halfway. The [test](../scripts/check-understanding.js) uses the production ChatGPT connection, instructions and checks for a batch, and sends the steps to the hidden page. A task passes only if the app ends in the right state. An action that sends, buys, moves or deletes something must say so. Pounce’s approval, target checks and voice aren’t part of it, and nothing reads or controls the real desktop.
 
 Set `POUNCE_MODEL` for another model and `POUNCE_SHOW=1` to see each step.
 
@@ -94,6 +94,21 @@ The second command checks only the first decision: does somebody want something 
 | With examples | 182 of 192 | 6 of 23 | 5.1 s |
 
 These runs were on 23 December 2026 on one Mac with an M3 Max, which was busy with other work during the first one. The model is small. It finds single buttons well and often loses its way in longer tasks.
+
+### Your own model in LM Studio
+
+`POUNCE_LMSTUDIO` names a model that LM Studio has on this computer. Nothing leaves the computer.
+
+```sh
+POUNCE_LMSTUDIO=qwen/qwen3-vl-4b npm run test:understanding
+```
+
+| Version | Model | Passed | Median per task |
+| --- | --- | ---: | ---: |
+| 1.0.0 | Qwen3-VL 4B | 3 of 25 | 15.4 s |
+| It plans, and is stopped when it repeats itself | Qwen3-VL 4B | 12 of 27 | 6.3 s |
+
+These runs were on 26 December 2026 on one Windows PC. The first took one task at a time and the second three at once. The second has two more tasks, about writing an email. One of them passed. In the other, Pounce stopped to ask what the email should say, which the task doesn’t count. A model of this size still loses its way in longer tasks.
 
 ## Reading a result
 

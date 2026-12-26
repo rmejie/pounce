@@ -16,6 +16,10 @@ const studioInfo = () =>
     ],
   });
 
+// Ollama and LM Studio first get asked, without a picture, what was meant.
+const asksMeaning = ({ body }) => body.includes('"means"');
+const meant = (means, words = "none") =>
+  ok({ message: { content: JSON.stringify({ means, words }) } });
 function setup(overrides = {}, request) {
   const errors = [];
   const done = [];
@@ -245,9 +249,10 @@ test("LocalVision ignores parseable steps when generation stopped early", async 
         },
         act: async (steps) => actions.push(steps),
       },
-      async (url) => {
+      async (url, options) => {
         if (url.endsWith("/v1/models")) return studioInfo();
         if (url.endsWith("/api/show")) return ok({ capabilities: ["vision"] });
+        if (asksMeaning(options)) return meant("show more");
         return frames === 1 ? ok(reply) : ok(null);
       },
     );
@@ -269,8 +274,9 @@ test("LocalVision rejects missing or malformed screen frames cleanly", async () 
         model: "qwen3-vl:2b-instruct",
         frame: async () => badFrame,
       },
-      async (url) => {
+      async (url, options) => {
         if (url.endsWith("/api/show")) return ok({ capabilities: ["vision"] });
+        if (asksMeaning(options)) return meant("describe");
         assert.fail("should not call /api/chat without a valid screen image");
       },
     );
@@ -313,6 +319,7 @@ test("LocalVision gives the model one retry when Pounce rejects its steps", asyn
     },
     async (url, init) => {
       if (url.endsWith("/api/show")) return ok({ capabilities: ["vision"] });
+      if (asksMeaning(init)) return meant("open youtube");
       const { messages } = JSON.parse(init.body);
       prompts.push(messages.at(-1).content);
       return ok({ message: { content: JSON.stringify(replies.shift()) } });
@@ -328,6 +335,87 @@ test("LocalVision gives the model one retry when Pounce rejects its steps", asyn
     prompts[1],
     /rejected those steps before running them: Unsupported app/,
   );
+});
+
+// Somebody's own small model, with scripted replies and no server.
+async function ownModel(said, understood, plans) {
+  const prompts = [],
+    acted = [];
+  let round = 0;
+  const { client, errors, done } = setup(
+    {
+      provider: "ollama",
+      model: "qwen3-vl:4b",
+      act: async (steps) => void acted.push(...steps),
+    },
+    async (url, options) => {
+      if (url.endsWith("/api/show")) return ok({ capabilities: ["vision"] });
+      if (asksMeaning(options)) {
+        assert(!JSON.parse(options.body).messages.at(-1).images);
+        return ok({ message: { content: understood } });
+      }
+      prompts.push(JSON.parse(options.body).messages.at(-1).content);
+      const reply = plans[Math.min(round++, plans.length - 1)];
+      return ok({ message: { content: JSON.stringify(reply) } });
+    },
+  );
+  await client.ask(said);
+  assert.deepEqual(errors, []);
+  return { prompts, acted, done };
+}
+const compose = { action: "click", x: 41, y: 87, effect: "none" };
+const doing = (...steps) => ({ plan: "", answer: "", steps });
+
+test("a small model is told what a misheard request probably means", async () => {
+  const said = "Gmail is open on micro. I want to write an email";
+  const means = "Start writing an email in Chrome";
+  const finished = { plan: "", answer: "What should it say?", steps: [] };
+  const { prompts, acted } = await ownModel(
+    said,
+    JSON.stringify({ means, words: "missing" }),
+    [doing(compose), finished],
+  );
+  assert.deepEqual(acted, [compose]);
+  // The words as they were recognized stay there too.
+  assert(prompts[0].startsWith(said) && prompts[0].includes(means));
+  // The help is optional. Without it the request goes out as it was said.
+  const plain = await ownModel(said, "Sure!", [finished]);
+  assert.equal(plain.prompts[0], said);
+});
+
+test("Pounce never types a message that nobody said", async () => {
+  const words = (words) => JSON.stringify({ means: "x", words });
+  const type = (text) => ({ action: "type", text, effect: "none" });
+  const plans = [
+    doing(compose, type("Anna")),
+    doing(type("Hi Anna, we meet tomorrow at 10."), {
+      ...compose,
+      effect: "send",
+    }),
+  ];
+  const said = "Write an email to Anna";
+  const { acted, done } = await ownModel(said, words("missing"), plans);
+  // The name was said. The message wasn't, and nothing after it runs.
+  assert.deepEqual(acted, [compose, type("Anna")]);
+  assert.deepEqual(done, ["What should it say?"]);
+  // With something to say, the same model can type it.
+  const free = await ownModel(said, words("given"), [
+    doing(type("Hi Anna, we meet tomorrow at 10.")),
+    { plan: "", answer: "Done", steps: [] },
+  ]);
+  assert.equal(free.acted.length, 1);
+});
+
+test("a small model that wants the same click again is told once, then stopped", async () => {
+  const { prompts, acted, done } = await ownModel(
+    "Pause the video",
+    JSON.stringify({ means: "Pause the video", words: "none" }),
+    [doing(compose)],
+  );
+  assert.deepEqual(acted, [compose]);
+  assert.match(prompts[2], /You just did exactly that/);
+  assert.equal(prompts.length, 3);
+  assert.match(done[0], /can’t tell if it’s finished/);
 });
 
 test("LocalVision stops after a second rejected batch without acting", async () => {

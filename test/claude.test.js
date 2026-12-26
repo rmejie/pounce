@@ -71,6 +71,16 @@ const installed = (() => {
 })();
 const skip = !installed && "Claude Code isn’t installed here";
 
+test("Claude is told that a word can be misheard", { skip }, async () => {
+  const { live, started, ended } = client(['{"answer":"Done","steps":[]}']);
+  live.ask("Gmail is open on micro. I want to write an email");
+  assert.deepEqual(await ended, { done: "Done" });
+  const { args } = started[0];
+  const system = args[args.indexOf("--system-prompt") + 1];
+  assert.match(system, /recognizer mishears words/);
+  assert.match(system, /“write an email” means the button Compose/);
+});
+
 test("Claude acts only through Pounce’s checked steps", { skip }, async () => {
   const { live, started, acts, statuses, ended } = client([
     'Sure.\n```json\n{"answer":"","steps":[{"action":"scroll","dy":600,"effect":"none"}]}\n```',

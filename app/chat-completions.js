@@ -9,7 +9,8 @@ const {
   InvalidPlan,
   LocalCommands,
   oneAtATime,
-  repeats,
+  looped,
+  unsure,
 } = require("./commands");
 const { View, desktopTool } = require("./zoom");
 
@@ -66,19 +67,6 @@ function requestFailure(error) {
   }
 }
 
-// Weaker models lose track and do the same thing until the rounds run out.
-// Skipping a few songs takes the same click too, so allow some. One button
-// after another, with nothing in between, can be a year in a calendar. So can
-// the same value in one cell after another.
-const mostRepeats = 5,
-  mostInARow = 12;
-const movesOn = ([step, key, ...more]) =>
-  step?.action === "type" &&
-  key?.action === "press" &&
-  /^(?:tab|down|right)$/.test(key.text) &&
-  !more.length;
-const unsure =
-  "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.";
 const leavesTraces = ({ action }) => /click|^type$/.test(action);
 // What the history says about a request that never got its answer.
 const interrupted =
@@ -276,13 +264,7 @@ class ChatCompletions {
         }
         box = next.box;
         const steps = view.forComparison(next.steps ?? []);
-        const same = (before) => repeats(before, steps);
-        const known = past.filter(same).length;
-        const inARow =
-          (movesOn(steps) ||
-            (steps.length === 1 && steps[0].action === "click")) &&
-          past.slice(-known).every(same);
-        if (known >= (inARow ? mostInARow : mostRepeats)) {
+        if (looped(past, steps)) {
           this.unfinished = null;
           this.remember(text, unsure);
           return this.done(this.tr?.(unsure) ?? unsure);

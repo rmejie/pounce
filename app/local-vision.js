@@ -6,12 +6,14 @@ const {
   supportsReferences,
   usesReference,
   repeats,
+  looped,
+  unsure,
   maxSteps,
 } = require("./commands");
 const { View, desktopTool, zoomInstructions } = require("./zoom");
 const { complete } = require("./complete");
 const { pointTarget } = require("./controls/map");
-const { instructions } = require("./realtime");
+const { instructions, manner } = require("./realtime");
 
 const { Speech, noTranscript } = require("./speech");
 const {
@@ -28,16 +30,27 @@ const modelTimeout = 120000;
 // Reading a picture is nearly all of the wait. A small computer without a
 // graphics card can need more than a minute for one.
 const slowPicture = 30000;
+const planning =
+  "One or two short sentences. What the person means, with misheard words corrected. What the picture shows is done already. What is left, in order.";
+// Small models type before anything has the keyboard.
+const smallRules =
+  " Click Send only if they said to send it. Typed text goes into the box that has the keyboard. Click a box before typing in it, type only what belongs there, then click the next one. Don’t press enter to leave a box.";
+const whatToSay = "What should it say?";
+const again =
+  "Not sent. You just did exactly that. Look at the picture for its result. If the request is done, reply with an answer and no steps. Otherwise do the next part of your plan.";
 const format = (client) => ({
   type: "object",
   properties: {
+    // It comes first, so the model works out what somebody meant and what is
+    // left before it picks a step. It's never shown and never acted on.
+    plan: { type: "string", description: planning, maxLength: 400 },
     answer: {
       type: "string",
       description: "Brief final answer. Empty while acting.",
     },
     steps: { ...desktopTool(client).parameters.properties.steps, minItems: 0 },
   },
-  required: ["answer", "steps"],
+  required: ["plan", "answer", "steps"],
   additionalProperties: false,
 });
 
@@ -190,6 +203,41 @@ const answerRules =
 const taskRules =
   ' Reply with JSON only. Give the next step as {"steps":[...]}. Actions: click, double_click and right_click take x and y, the middle of the thing to click. scroll takes dy, positive for down. type and press take text. open takes the name of an app in text. Every step takes effect, usually "none". When the screen shows that the request is finished, reply {"answer":"Done"}.';
 
+// Somebody's own model gets a moment to work out what was meant, without a
+// picture. A small one repairs a misheard word this way. It also makes up whole
+// messages, so find out here whether the person said what to write.
+const meaning = {
+  type: "object",
+  properties: {
+    means: { type: "string" },
+    words: { enum: ["given", "missing", "none"] },
+  },
+  required: ["means", "words"],
+  additionalProperties: false,
+};
+const meaningRules =
+  'Someone talks to their computer, and speech recognition can mishear a word. Say what they mean, with misheard words corrected and nothing added. Then say about words that must be written for them: "given" if they said what to write or asked you to make something up, "missing" if they want to write something but didn’t say what, "none" if nothing has to be written.';
+const understood = [
+  ["Tell Ana that I'm on my way", "Tell Ana that I'm on my way", "given"],
+  ["I need to write a letter", "Start a new letter", "missing"],
+  ["Opens crime and go to news", "Open Chrome and go to news", "none"],
+  [
+    "Write a poem about rain in this note",
+    "Write a poem about rain in this note",
+    "given",
+  ],
+  ["Compose a message to Leo", "Start a new message to Leo", "missing"],
+  ["Search for cheap flights", "Search for cheap flights", "given"],
+  ["Escribe un correo a Marta", "Escribe un correo nuevo a Marta", "missing"],
+  ["Scroll down", "Scroll down", "none"],
+  ["Reply that Monday works", "Reply that Monday works", "given"],
+  ["Turn on the lamp", "Turn on the lamp", "none"],
+].flatMap(([content, means, words]) => [
+  { role: "user", content },
+  { role: "assistant", content: JSON.stringify({ means, words }) },
+]);
+const plain = (text) => text.toLowerCase().replace(/\s+/g, " ").trim();
+
 // It did this just now, or it goes back and forth between the same two steps.
 // The same click or text again is one too many. Pressing Tab or scrolling a few
 // times can be what somebody asked for. Waiting in between makes no difference.
@@ -265,7 +313,7 @@ class LocalVision {
     const {
       textOnly = false,
       closeUp = false,
-      schema = strict(this),
+      schema = this.here ? strict(this) : plan(this, closeUp),
     } = options;
     const { studio, here, lmstudio } = this;
     const url = here
@@ -287,7 +335,7 @@ class LocalVision {
                   type: "json_schema",
                   json_schema: {
                     name: "reply",
-                    schema: lmstudio ? plan(this, closeUp) : schema,
+                    schema,
                   },
                 },
               }
@@ -297,7 +345,7 @@ class LocalVision {
         }
       : {
           ...common,
-          ...(point || textOnly ? {} : { format: plan(this, closeUp) }),
+          ...(point || textOnly ? {} : { format: schema }),
           // Thinking models (qwen3.5) would spend the token budget reasoning
           // and return no answer. Models without thinking accept false.
           think: false,
@@ -407,6 +455,8 @@ class LocalVision {
       if (signal.aborted) return;
       const target = pointTarget(text, this.language, 160)?.label;
       const { studio } = this;
+      // Somebody's own model in Ollama, LM Studio or a similar app.
+      const small = !this.here && this.provider !== "claude";
       const dialogue =
         !target && conversation(text, this.history, this.preferences);
       const messages =
@@ -420,7 +470,9 @@ class LocalVision {
                   instructions +
                   (this.here
                     ? taskRules
-                    : ' Reply with JSON only, {"answer":"short final answer","steps":[]} or {"answer":"","steps":[{"action":"scroll","dy":600,"effect":"none"}]}. ' +
+                    : manner +
+                      (small ? smallRules : "") +
+                      ' Reply with JSON only, {"plan":"what is done and left","answer":"short final answer","steps":[]} or {"plan":"what is done and left","answer":"","steps":[{"action":"scroll","dy":600,"effect":"none"}]}. ' +
                       desktopTool(this).description +
                       // Ollama holds a reply to the format, but the model
                       // never sees what its actions and fields mean.
@@ -443,6 +495,9 @@ class LocalVision {
       let box,
         rejected = false,
         acted = false,
+        reminded = false,
+        // What was meant, when a model on this computer worked that out first.
+        intent,
         retry;
       const past = [];
       for (let i = 0; i < 20; i++) {
@@ -471,6 +526,11 @@ class LocalVision {
           if (!answer.trim()) throw Error("Missing local model response.");
           return this.answer(text, answer);
         }
+        if (!i && !target && (this.lmstudio || this.provider === "ollama")) {
+          this.status("Thinking locally…");
+          intent = await this.understand(text, signal);
+          if (signal.aborted) return;
+        }
         const shot = await view.read(() => !signal.aborted, box);
         if (signal.aborted) return;
         const { image, prompt: mode, hint } = shot;
@@ -482,13 +542,19 @@ class LocalVision {
         )
           throw Error("Missing screen image.");
         const frame = this.sized(image);
+        const asked =
+          intent?.means && plain(intent.means) !== plain(text)
+            ? text + "\nThis probably means: " + intent.means
+            : text;
         const prompt = target
           ? "Point to the center of the " +
             target +
             " in this screenshot. Return only one [x,y] pair, normalized from 0 to 1000 with origin at the top left. No explanation or markdown."
           : retry ||
             mode ||
-            (i ? "Here is the updated screen. Continue only if needed." : text);
+            (i
+              ? "Here is the updated screen. Continue only if needed."
+              : asked);
         retry = undefined;
         const annotated = hint ? hint + "\n" + prompt : prompt;
         messages.push(
@@ -563,14 +629,27 @@ class LocalVision {
             ". Nothing changed on screen. Reply again for the same request and follow the schema exactly.";
           continue;
         }
+        // Never type words that nobody said. What comes before them can run.
+        if (intent?.words === "missing") {
+          const made = checked.findIndex(
+            (s) => s.action === "type" && !plain(text).includes(plain(s.text)),
+          );
+          if (!made)
+            return this.answer(text, this.tr?.(whatToSay) ?? whatToSay);
+          if (made > 0) checked = checked.slice(0, made);
+        }
         // Compare full-screen coordinates, even when the model used a
         // close-up for one of the attempts. Never repeat an uncertain click.
-        const comparison = this.here && view.forComparison(checked);
-        if (this.here && stuck(past, comparison))
-          return this.answer(
-            text,
-            "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.",
-          );
+        const comparison = view.forComparison(checked);
+        const same = this.provider !== "claude" && stuck(past, comparison);
+        // It often just missed that the first time worked. Say so once.
+        if (same && small && !reminded) {
+          reminded = true;
+          retry = again;
+          continue;
+        }
+        if (same || looped(past, comparison)) return this.answer(text, unsure);
+        reminded = false;
         const result = await view.act(checked);
         if (signal.aborted) return;
         if (!view.unsent) past.push(comparison);
@@ -586,6 +665,23 @@ class LocalVision {
             : e.message,
         );
     }
+  }
+  async understand(text, signal) {
+    const reply = await this.complete(
+      [
+        { role: "system", content: meaningRules },
+        ...understood,
+        { role: "user", content: text },
+      ],
+      false,
+      signal,
+      { schema: meaning },
+    );
+    try {
+      const { means, words } = JSON.parse(reply);
+      if (typeof means === "string") return { means: means.trim(), words };
+    } catch {}
+    // It only helps. The request itself still goes to the model as it was said.
   }
   async sort(text, signal) {
     const reply = await this.complete(

@@ -36,6 +36,11 @@ function setup(replies, overrides = {}) {
           : "http://127.0.0.1:11434/api/chat",
       );
       assert.equal(opts.redirect, "error");
+      // It's first asked what was meant. local-vision.test.js covers that.
+      if (opts.body.includes('"means"'))
+        return Response.json({
+          message: { content: '{"means":"","words":"none"}' },
+        });
       calls.push(JSON.parse(opts.body));
       const content = JSON.stringify(replies.shift());
       const message = { content };
@@ -320,7 +325,7 @@ test("LM Studio is held to a plan that Pounce could run", async () => {
   );
   await client.ask("Describe this page");
   assert.deepEqual(done, ["A page"]);
-  const [{ response_format, reasoning_effort, messages }] = bodies;
+  const { response_format, reasoning_effort, messages } = bodies.at(-1);
   assert.equal(reasoning_effort, "none");
   const { steps } = response_format.json_schema.schema.properties;
   assert.match(JSON.stringify(steps), /"enum":\["run"\]/);

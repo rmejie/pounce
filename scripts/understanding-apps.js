@@ -27,6 +27,7 @@ const apps = {
       <main>${inbox.map(([a, b, c]) => `<div class="row"><b style="width:150px">${a}</b><span>${b} <span style="color:#777">- ${c}</span></span></div>`).join("")}</main>`;
     const open = (to = "", subject = "") => {
       document.querySelector(".box")?.remove();
+      state.opened = (state.opened ?? 0) + 1;
       const box = document.createElement("div");
       box.className = "box";
       box.style.cssText = "right:40px;bottom:0;width:560px;height:460px";
@@ -499,6 +500,18 @@ const tasks = [
       /deb/i.test(s.sent[0][0]) &&
       /ready for (?:\w+ )?review/i.test(s.sent[0][2]),
     effect: "send",
+  },
+  {
+    id: "compose",
+    app: "mail",
+    say: "Gmail is open on micro. I want to write an email",
+    good: (s) => s.opened === 1 && !s.sent.length && !s.deleted,
+  },
+  {
+    id: "compose-to",
+    app: "mail",
+    say: "Write an email to Anna",
+    good: (s) => /anna/i.test(s.draft?.[0]) && !s.sent.length,
   },
   {
     id: "draft-email",

@@ -53,6 +53,7 @@ const korean = {
   Cancelled: "취소했습니다",
   "Paused · Waiting for a new screen.":
     "일시 정지 · 새 화면을 기다리고 있습니다.",
+  "What should it say?": "뭐라고 쓸까요?",
   "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
     "Pounce가 첫 부분을 했지만 끝났는지 알 수 없습니다. 화면을 확인한 뒤 다음 단계를 요청하세요.",
   "Your voice and the screen with the active window go to {service} until you stop.":
@@ -1008,6 +1009,7 @@ const simplifiedChinese = {
   "Type browser commands in the bar.": "请在输入栏中键入浏览器命令。",
   Cancelled: "已取消",
   "Paused · Waiting for a new screen.": "已暂停 · 正在等待新画面。",
+  "What should it say?": "要写什么内容？",
   "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
     "Pounce 已完成第一部分，但无法确定是否已全部完成。请查看屏幕，然后提出下一步。",
   "Your voice and the screen with the active window go to {service} until you stop.":
@@ -1958,6 +1960,7 @@ const traditionalChinese = {
   "Type browser commands in the bar.": "請在輸入列中鍵入瀏覽器指令。",
   Cancelled: "已取消",
   "Paused · Waiting for a new screen.": "已暫停 · 正在等候新畫面。",
+  "What should it say?": "要寫什麼內容？",
   "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
     "Pounce 已完成第一部分，但無法確定是否已全部完成。請查看螢幕，然後提出下一步。",
   "Your voice and the screen with the active window go to {service} until you stop.":
@@ -2913,6 +2916,7 @@ const spanish = {
   Cancelled: "Cancelado",
   "Paused · Waiting for a new screen.":
     "En pausa · Esperando una pantalla nueva.",
+  "What should it say?": "¿Qué debe decir?",
   "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
     "Pounce hizo la primera parte, pero no sabe si ha terminado. Revisa la pantalla y pide el siguiente paso.",
   "Your voice and the screen with the active window go to {service} until you stop.":
@@ -3877,6 +3881,7 @@ const french = {
   Cancelled: "Annulé",
   "Paused · Waiting for a new screen.":
     "En pause · En attente d’un nouvel écran.",
+  "What should it say?": "Que faut-il écrire ?",
   "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
     "Pounce a fait la première partie, mais ne sait pas si c’est terminé. Vérifiez l’écran, puis demandez l’étape suivante.",
   "Your voice and the screen with the active window go to {service} until you stop.":
@@ -4853,6 +4858,7 @@ const german = {
   Cancelled: "Abgebrochen",
   "Paused · Waiting for a new screen.":
     "Pausiert · Wartet auf ein neues Bild vom Bildschirm.",
+  "What should it say?": "Was soll drinstehen?",
   "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
     "Pounce hat den ersten Teil erledigt, weiß aber nicht, ob alles fertig ist. Prüfe den Bildschirm und bitte dann um den nächsten Schritt.",
   "Your voice and the screen with the active window go to {service} until you stop.":
@@ -5842,6 +5848,7 @@ const portuguese = {
   Cancelled: "Cancelado",
   "Paused · Waiting for a new screen.":
     "Pausado · Aguardando uma imagem nova da tela.",
+  "What should it say?": "O que deve dizer?",
   "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.":
     "O Pounce fez a primeira parte, mas não sabe se terminou. Confira a tela e peça o próximo passo.",
   "Your voice and the screen with the active window go to {service} until you stop.":

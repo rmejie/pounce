@@ -399,6 +399,7 @@ for (const provider of ["here", "studio", "ollama"]) {
       const requests = [];
       const replies = [
         ...(provider === "here" ? [{ kind: "task" }] : []),
+        ...(provider === "ollama" ? [{ means: "", words: "none" }] : []),
         { answer: "", steps: [zoom] },
         { answer: "", steps: [click] },
         provider === "here"

@@ -3,6 +3,7 @@
 // The app lives in a hidden window. Nothing reads or controls the real desktop,
 // and only pictures of the stand-in and the requests in this folder are sent.
 // npm run test:understanding -- [task …]
+// POUNCE_LMSTUDIO=<model> asks a model in LM Studio on this computer instead.
 const { app, BrowserWindow, nativeImage } = require("electron");
 const { mkdtempSync, rmSync } = require("node:fs");
 const { tmpdir } = require("node:os");
@@ -27,6 +28,8 @@ const [programs, folder] = [
   process.env.POUNCE_MODELS,
 ];
 const device = programs && new OnDevice({ programs, folder });
+// Or a model that LM Studio has on this computer.
+const studio = process.env.POUNCE_LMSTUDIO;
 const deadline = 90000;
 const codes = {
   enter: ["Enter", 13, "\r"],
@@ -129,9 +132,9 @@ async function attempt(win, task) {
   let epoch = 0;
   let turn;
   const started = performance.now();
-  const client = new (device ? LocalVision : Subscription)(null, {
-    provider: device ? "here" : "chatgpt",
-    model: device ? model.id : process.env.POUNCE_MODEL,
+  const client = new (device || studio ? LocalVision : Subscription)(null, {
+    provider: device ? "here" : studio ? "lmstudio" : "chatgpt",
+    model: device ? model.id : studio || process.env.POUNCE_MODEL,
     server: () => device.start(),
     language: "auto",
     preferences: process.env.POUNCE_PREFERENCES || "",
@@ -282,7 +285,10 @@ app
   )
   .then((code) => {
     device?.close();
-    rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    // Windows can still hold these files. The run must end anyway.
+    try {
+      rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+    } catch {}
     app.exit(code);
   });
 app.on("window-all-closed", () => {});

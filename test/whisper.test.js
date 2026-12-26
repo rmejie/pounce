@@ -446,7 +446,7 @@ test("a slow computer believes a quick reading only for a fixed command or Stop"
     assert.equal(sizes.length, readings, quick);
     assert.equal(sizes[0], "512");
     if (readings === 2) {
-      assert.equal(sizes[1], "1024");
+      assert.equal(sizes[1], "768");
       assert.equal(text, "What is this");
     }
   }

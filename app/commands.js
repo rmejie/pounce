@@ -398,6 +398,28 @@ const repeats = (before, now) =>
     );
   });
 
+// Weaker models lose track and do the same thing until the rounds run out.
+// Skipping a few songs takes the same click too, so allow some. One button
+// after another, with nothing in between, can be a year in a calendar. So can
+// the same value in one cell after another.
+const mostRepeats = 5,
+  mostInARow = 12;
+const movesOn = ([step, key, ...more]) =>
+  step?.action === "type" &&
+  key?.action === "press" &&
+  /^(?:tab|down|right)$/.test(key.text) &&
+  !more.length;
+const unsure =
+  "Pounce did the first part, but can’t tell if it’s finished. Check the screen, then ask for the next step.";
+const looped = (past, steps) => {
+  const same = (before) => repeats(before, steps);
+  const known = past.filter(same).length;
+  const inARow =
+    (movesOn(steps) || (steps.length === 1 && steps[0].action === "click")) &&
+    past.slice(-known).every(same);
+  return known >= (inARow ? mostInARow : mostRepeats);
+};
+
 // Only a client with the person's permission and a one-use observation can
 // resolve a reference. Raw references must never reach the input executor.
 const supportsReferences = (client) =>
@@ -561,6 +583,8 @@ module.exports = {
   supportsReferences,
   usesReference,
   repeats,
+  looped,
+  unsure,
   referenceStep,
   modelSteps,
   modelTool,

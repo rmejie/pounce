@@ -421,7 +421,8 @@ module.exports.instructions = instructions;
 const pace = `The result of a call shows the screen after its last step, already settled, so don’t wait or move just to look again. Put steps that need no new look in one call: click a field, primary+a, type, tab, type. A click needs a picture from after the last change, so a call ends before its second click, and before a click that follows typing, a key, a scroll or an app launch. Use tab to reach the next field in the same call. Once the picture shows the result, answer without checking again.`;
 // How to understand people. The words often come from a speech recognizer.
 const manner = `
-Requests are often spoken, and the recognizer mishears words. When a word doesn’t fit, find the similar-sounding one that fits the request and the screen, such as “undo” for “undue”, and act on that. A new request can correct or continue the one before it. Keep the parts it leaves alone.
+Requests are often spoken, and the recognizer mishears words. When a word doesn’t fit, find the similar-sounding one that fits the request and the screen, such as “undo” for “undue”, and act on that. People don’t use the names on the screen either: “write an email” means the button Compose or New message. A new request can correct or continue the one before it. Keep the parts it leaves alone.
 Do the task instead of asking how. Choose small details yourself, such as a free hour when someone says “afternoon”, and mention your choice. Ask only if the likely readings lead to different results that are hard to undo.
 If something isn’t in the picture or is cut off, scroll to it or open the likely page. Never answer that you can’t see it before you’ve looked. When someone asks where something is or how to do it, mark the control itself with box and a short text, and don’t click it.`;
+module.exports.manner = manner;
 module.exports.quickInstructions = instructions.replace(look, pace) + manner;
