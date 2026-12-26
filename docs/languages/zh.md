@@ -26,6 +26,7 @@
 | --- | --- | --- |
 | Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64.zip) | 运行安装程序。使用 ZIP 时，请完整解压文件夹，再打开 `Pounce.exe`。 |
 | macOS · Apple | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.zip) | [macOS](../../README.md#download) |
+| macOS · Intel | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.zip) | [macOS](../../README.md#download) |
 | Linux · x64 | [**AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.tar.gz) | [Linux](../linux.md) |
 
 在 [GNOME / Wayland](../linux.md#gnome-on-wayland) 上，Pounce 通过桌面门户请求屏幕共享和桌面控制权限。在授权窗口中选择要共享的显示器，启用 **Allow Remote Interaction**，再点 **Share**。点击 Pounce 的 **停止**（Stop）可结束共享。

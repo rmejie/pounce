@@ -29,9 +29,12 @@ test("the website offers the current version for every system", () => {
   const base = `https://github.com/rmejie/pounce/releases/download/v${version}/Pounce-${version}-`;
   assert.deepEqual(
     downloads,
-    ["win-x64-Setup.exe", "mac-arm64.dmg", "linux-x64.AppImage"].map(
-      (file) => base + file,
-    ),
+    [
+      "win-x64-Setup.exe",
+      "mac-arm64.dmg",
+      "mac-x64.dmg",
+      "linux-x64.AppImage",
+    ].map((file) => base + file),
   );
   assert.match(page, new RegExp(`Version ${version.replaceAll(".", "\\.")},`));
 });

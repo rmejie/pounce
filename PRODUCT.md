@@ -1152,7 +1152,7 @@ Pounce keeps these in its own folder.
 
 | | Mac | Windows | Linux |
 | --- | --- | --- | --- |
-| Download | Apple Silicon | x64 | x64 |
+| Download | Apple Silicon and Intel | x64 | x64 |
 | Comes as | Installer (DMG) or ZIP | Installer or ZIP | AppImage or archive |
 | Signed | Yes, and checked by Apple | Yes | No, use the checksums |
 | Sends clicks and keys with | macOS itself | Windows itself | `xdotool` on X11, `wlrctl` and `wtype` on Hyprland, the system’s portal on GNOME |
