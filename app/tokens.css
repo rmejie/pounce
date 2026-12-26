@@ -1,0 +1,113 @@
+/* Generated from design/tokens.json by `npm run design`. Do not edit. */
+:root {
+  --color-text: #ffffff;
+  --color-text-2: #dcdde2d9;
+  --color-text-3: #d2d3dabf;
+  --color-on-light: #111214;
+  --color-surface-top: #26272bf7;
+  --color-surface-bottom: #111214fa;
+  --color-surface-solid: #1c1d20;
+  --color-well: #00000099;
+  --color-line: #ffffff1f;
+  --color-edge: #ffffff38;
+  --color-fill: #ffffff1c;
+  --color-fill-hover: #ffffff30;
+  --color-primary: #ffffff;
+  --color-accent: #6b6d78;
+  --color-sky: #8b8d98;
+  --color-ice: #ffffff;
+  --color-indigo: #2b2c31;
+  --color-ok: #4fe0b0;
+  --color-warn: #ffc861;
+  --color-stop: #ff8d85;
+  --color-shadow: #000000a6;
+  --color-glow: #ffffff66;
+  --color-outline: #ffffff80;
+  --color-off: #3a3b41;
+  --color-key-face: #e6e7ea;
+  --color-key-side: #a2a4ad;
+  --color-daylight: #f5f5f7;
+  --color-on-light-2: #4a4c54;
+  --color-paper: #ffffff;
+  --color-on-paper: #111214;
+  --color-on-accent: #ffffff;
+  --size-display: 36px;
+  --size-title: 26px;
+  --size-heading: 17px;
+  --size-lead: 16px;
+  --size-body: 15px;
+  --size-label: 14px;
+  --size-caption: 13px;
+  --size-system: 12px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 40px;
+  --radius-window: 24px;
+  --radius-sheet: 22px;
+  --radius-card: 20px;
+  --radius-tile: 14px;
+  --radius-control: 10px;
+  --radius-small: 6px;
+  --radius-pill: 999px;
+  --motion-press: 100ms;
+  --motion-quick: 200ms;
+  --motion-move: 400ms;
+  --motion-arrive: 700ms;
+  --motion-climb: 1400ms;
+  --ease-out: linear(
+    0,
+    0.079,
+    0.238,
+    0.406,
+    0.555,
+    0.675,
+    0.769,
+    0.838,
+    0.888,
+    0.924,
+    0.95,
+    0.967,
+    0.98,
+    0.988,
+    0.994,
+    0.997,
+    1
+  );
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --color-text: #1c1530;
+    --color-text-2: #1c1530c7;
+    --color-text-3: #1c1530b8;
+    --color-on-light: #ffffff;
+    --color-surface-top: #fffffff7;
+    --color-surface-bottom: #f3f0fffa;
+    --color-surface-solid: #faf8ff;
+    --color-well: #1c15300f;
+    --color-line: #1c15301f;
+    --color-edge: #ffffff;
+    --color-fill: #1c153012;
+    --color-fill-hover: #1c153021;
+    --color-primary: #5b2bd8;
+    --color-accent: #5b2bd8;
+    --color-sky: #8a6cf6;
+    --color-ice: #5b2bd8;
+    --color-indigo: #3d1ba8;
+    --color-ok: #0a7d55;
+    --color-warn: #8f5a00;
+    --color-stop: #b3261e;
+    --color-shadow: #2a1c6059;
+    --color-glow: #5b2bd855;
+    --color-outline: #1c153080;
+    --color-off: #85819b;
+    --color-key-face: #ece9f7;
+    --color-key-side: #b9b3d4;
+    --color-daylight: #f6f6f9;
+    --color-on-light-2: #4a4560;
+    --color-on-paper: #1c1530;
+  }
+}

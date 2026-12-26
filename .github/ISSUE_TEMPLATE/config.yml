@@ -1,0 +1,11 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Report a vulnerability privately
+    url: https://github.com/rmejie/pounce/security/advisories/new
+    about: Send security concerns directly to the maintainer.
+  - name: Ask a setup or usage question
+    url: https://github.com/rmejie/pounce/discussions/categories/q-a
+    about: Find an answer or ask the community for help.
+  - name: Roadmap and testing opportunities
+    url: https://github.com/rmejie/pounce/blob/HEAD/ROADMAP.md
+    about: Find current priorities and an existing issue to help with.
