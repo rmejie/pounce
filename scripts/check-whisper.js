@@ -64,7 +64,7 @@ async function main() {
       // Replay both commands in full and with less padding for slow CPUs.
       // Exercise each path with the real server on every host.
       for (const slow of [false, true]) {
-        const sizes = slow ? ["512", "1024"] : [null];
+        const sizes = slow ? ["512", "896"] : [null];
         const read = (url, options) => {
           assert(sizes.includes(options.body.get("audio_ctx")));
           return fetch(url, options);

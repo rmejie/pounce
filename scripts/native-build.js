@@ -75,7 +75,9 @@ function serverBuilds(target, system = platform, cpu = arch, beside = ported) {
   const builds = { [file]: ["-DGGML_AVX2=ON"] };
   if (target === "whisper-server") {
     // Older x64 PCs can fall back after an unsupported instruction.
+    // ggml has only slow code for them, so packaging/servers/sse.c adds some.
     builds["whisper-server-compat.exe"] = [
+      "-DPOUNCE_SSE=ON",
       "-DGGML_AVX=OFF",
       "-DGGML_AVX2=OFF",
       "-DGGML_BMI2=OFF",
@@ -104,6 +106,7 @@ function compile({ name, source, target, flags, builds, output }) {
     JSON.stringify([source, options.slice(0, -1 - flags.length), flags]) +
       JSON.stringify(builds) +
       fs.readFileSync(join(recipe, "parent.cpp")) +
+      fs.readFileSync(join(recipe, "sse.c")) +
       fs.readFileSync(join(recipe, "parent.cmake")),
   );
   if (

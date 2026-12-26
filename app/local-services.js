@@ -382,7 +382,7 @@ function speechWindow(audio) {
   )
     return;
   // One position per 20 ms at 16 kHz.
-  const positions = Math.max(768, Math.ceil((audio.length - 44) / 640) + 512);
+  const positions = Math.max(896, Math.ceil((audio.length - 44) / 640) + 512);
   if (positions < 1500) return String(positions);
 }
 // Half that window reads a clip in half the time and still gets a whole command
