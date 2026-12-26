@@ -8,6 +8,8 @@ Pounce is a small bar that runs your computer for you. Say or type what you want
 
 ## Download
 
+The latest version is **1.0.1**.
+
 | System | Download | Also |
 | --- | --- | --- |
 | **Windows** 10 and 11 | [**⬇ Setup.exe**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-win-x64-Setup.exe) | [ZIP, no install](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-win-x64.zip) |
@@ -23,6 +25,13 @@ The downloads aren’t signed yet, so your computer may stop them the first time
 - **Mac:** open Pounce once and close the warning. Then choose **System Settings → Privacy & Security → Open Anyway**.
 
 This repository is private, so the links only work when you’re signed in to GitHub with access to it.
+
+## New in 1.0.1
+
+- **It gets what you mean.** Pounce allows for words it misheard, and “write an email” means Compose. A model in Ollama or LM Studio works out your request first, plans its steps, and stops if it repeats itself.
+- **It doesn’t make up your message.** If you don’t say what to write, such a model opens the email and asks you.
+- **Fewer pauses.** Typing goes on when Windows is slow to say which box you’re in.
+- **Faster speech on older PCs.** Reading a clip took about a third of the time in our tests.
 
 ## Pictures
 
