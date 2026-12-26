@@ -12,7 +12,6 @@ Pounce is a small bar that runs your computer for you. Say or type what you want
 | --- | --- | --- |
 | **Windows** 10 and 11 | [**⬇ Setup.exe**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64-Setup.exe) | [ZIP, no install](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64.zip) |
 | **Mac** with an Apple chip | [**⬇ DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.dmg) | [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.zip) |
-| **Mac** with an Intel chip | [**⬇ DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.dmg) | [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.zip) |
 | **Linux** x64 | [**⬇ AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.AppImage) | [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.tar.gz) · [Setup guide](docs/linux.md) |
 
 [SHA-256 checksums](https://github.com/rmejie/pounce/releases/download/v1.0.0/SHA256SUMS) · [All releases](https://github.com/rmejie/pounce/releases)
