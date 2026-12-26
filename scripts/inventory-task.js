@@ -160,6 +160,11 @@ async function inventoryTask(contents) {
         if (url.endsWith("/api/show"))
           return Response.json({ capabilities: ["vision"] });
         assert.ok(url.endsWith("/api/chat"));
+        // It's asked what was meant first, without a picture.
+        if (body.includes('"means"'))
+          return Response.json({
+            message: { content: '{"means":"","words":"none"}' },
+          });
         const { images, content } = JSON.parse(body).messages.at(-1);
         assert.equal(images.length, 1);
         assert.ok(!content.includes("boxes of"));
