@@ -39,12 +39,18 @@ const shared = [
   "-DGGML_OPENMP=OFF",
   "-DGGML_CCACHE=OFF",
 ];
-const mac = [
-  "-DCMAKE_OSX_ARCHITECTURES=" + (arch === "x64" ? "x86_64" : arch),
-  "-DCMAKE_OSX_DEPLOYMENT_TARGET=13.0",
-  "-DGGML_METAL=ON",
-  "-DGGML_METAL_EMBED_LIBRARY=ON",
-];
+function macOptions(cpu) {
+  const intel = cpu === "x64";
+  return [
+    "-DCMAKE_OSX_ARCHITECTURES=" + (intel ? "x86_64" : cpu),
+    "-DCMAKE_OSX_DEPLOYMENT_TARGET=13.0",
+    // GitHub's Intel Macs took about a minute to compile the graphics code at
+    // each start, and then answered more slowly than on their processor.
+    ...(intel
+      ? ["-DGGML_METAL=OFF"]
+      : ["-DGGML_METAL=ON", "-DGGML_METAL_EMBED_LIBRARY=ON"]),
+  ];
+}
 // A clean Windows install has no Visual C++ runtime, so link it in.
 function windowsOptions(cpu) {
   // With GGML_NATIVE off, ggml's ARM backend requires Clang. Do not enable
@@ -87,7 +93,7 @@ function compile({ name, source, target, flags, builds, output }) {
     ...(platform === "win32"
       ? windowsOptions(arch)
       : platform === "darwin"
-        ? mac
+        ? macOptions(arch)
         : []),
     "-DPOUNCE_TARGET=" + target,
     "-DCMAKE_PROJECT_INCLUDE=" + join(recipe, "parent.cmake"),
@@ -166,6 +172,7 @@ module.exports = {
   os,
   platform,
   ported,
+  macOptions,
   windowsOptions,
   serverBuilds,
 };

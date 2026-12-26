@@ -66,3 +66,17 @@ test("Windows ARM builds use the portable Clang toolset and no x86 instructions"
     assert.deepEqual(serverBuilds(target, "darwin", "arm64"), { [target]: [] });
   }
 });
+
+test("only Macs with an Apple chip build with graphics", () => {
+  const { macOptions } = require("../scripts/native-build");
+  // GitHub's Intel Macs took about a minute to compile the graphics code each
+  // time a server started, then answered slower than on their processor.
+  const intel = macOptions("x64");
+  assert(intel.includes("-DCMAKE_OSX_ARCHITECTURES=x86_64"));
+  // CMake turns graphics on by default on a Mac, so it has to be told no.
+  assert(intel.includes("-DGGML_METAL=OFF"));
+  const apple = macOptions("arm64");
+  assert(apple.includes("-DCMAKE_OSX_ARCHITECTURES=arm64"));
+  assert(apple.includes("-DGGML_METAL=ON"));
+  assert(apple.includes("-DGGML_METAL_EMBED_LIBRARY=ON"));
+});

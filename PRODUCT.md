@@ -73,7 +73,7 @@ Some topics have their own document, and this guide links to it instead of repea
 | --- | :-: | :---: | :---: | --- |
 | [Setup](#setup) | ✅ | 🟡 | 🟡 | The 0.9 look still needs a try on real Windows and Linux desktops |
 | [ChatGPT](#your-ai) | ✅ | 🟡 | 🟡 | Pounce gets the connector for people who don’t have Codex or have an old one |
-| [Private AI on this computer](#your-ai) | ✅ | 🟡 | ➖ | On Windows it doesn’t use a graphics card yet, so it’s slow on a small PC. Linux can use [its own server](docs/local.md) |
+| [Private AI on this computer](#your-ai) | ✅ | 🟡 | ➖ | On Windows and Intel Macs it doesn’t use the graphics card, so it’s slow on a small computer. Linux can use [its own server](docs/local.md) |
 | [API keys and your own server](#your-ai) | ✅ | ✅ | ✅ | |
 | [Live conversation](#your-ai) | ✅ | ✅ | ✅ | Google, OpenAI and OpenRouter keys |
 | [Speech included in the app](#voice) | ✅ | 🟡 | ➖ | On Linux, [add Whisper](docs/local.md#add-voice-with-whisper) or let the AI hear you |
