@@ -16,16 +16,16 @@
 
 ## ഡൗൺലോഡ്
 
-[Pounce 1.0.0](https://github.com/rmejie/pounce/releases/tag/v1.0.0) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v1.0.0/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Pounce 1.0.1](https://github.com/rmejie/pounce/releases/tag/v1.0.1) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v1.0.1/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 ട്രേയിൽ നിന്നോ **Settings → More → Updates** എന്നതിലോ അപ്‌ഡേറ്റുകൾ നോക്കുക. Pounce ദിവസത്തിൽ ഒരിക്കൽ GitHub-ൽ നിന്ന് പുതിയ പതിപ്പുകൾ എടുക്കും, നിങ്ങൾ അത് അടയ്ക്കുമ്പോൾ ഇൻസ്റ്റാൾ ചെയ്യും. `tar.gz` നിങ്ങൾ തന്നെ പുതുക്കണം.
 
 | OS | ഡൗൺലോഡ് | ഇൻസ്റ്റാൾ ചെയ്യുക |
 | --- | --- | --- |
-| Windows · x64 · 1.0.0 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64.zip) | ഇൻസ്റ്റാളർ പ്രവർത്തിപ്പിക്കുക. ZIP ഉപയോഗിച്ചാൽ ഫോൾഡർ മുഴുവൻ അൺസിപ്പ് ചെയ്ത് `Pounce.exe` തുറക്കുക. |
-| macOS · Apple | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.zip) | [macOS](../../README.md#download) |
-| macOS · Intel | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.zip) | [macOS](../../README.md#download) |
-| Linux · x64 | [**AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.AppImage) · [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.tar.gz) | [Linux](../linux.md) |
+| Windows · x64 · 1.0.1 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-win-x64.zip) | ഇൻസ്റ്റാളർ പ്രവർത്തിപ്പിക്കുക. ZIP ഉപയോഗിച്ചാൽ ഫോൾഡർ മുഴുവൻ അൺസിപ്പ് ചെയ്ത് `Pounce.exe` തുറക്കുക. |
+| macOS · Apple | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-arm64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-arm64.zip) | [macOS](../../README.md#download) |
+| macOS · Intel | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-x64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-x64.zip) | [macOS](../../README.md#download) |
+| Linux · x64 | [**AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-linux-x64.AppImage) · [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-linux-x64.tar.gz) | [Linux](../linux.md) |
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 

@@ -4,7 +4,9 @@
 
 The [latest release](https://github.com/rmejie/pounce/releases/latest) tells you what you can download. A change merged into `main` can still be waiting for a release.
 
-## Now · 1.0.0 and reliability
+## Now · 1.0.1 and reliability
+
+**1.0.1** works out what a request means before a model of yours in Ollama or LM Studio acts on it, and stops such a model when it repeats itself. It no longer pauses when Windows is slow to say which box has the keyboard. Speech takes far less time on an older PC.
 
 **1.0.0** types every character on Linux, also those that aren’t on your keyboard, and ChatGPT works even if the Codex on your computer is too old for it. On Windows, you can now keep Pounce to one window, and your AI can pick entries in Settings by name. A key you enter is used even if another one is set on the computer.
 

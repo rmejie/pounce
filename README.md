@@ -10,12 +10,12 @@ Pounce is a small bar that runs your computer for you. Say or type what you want
 
 | System | Download | Also |
 | --- | --- | --- |
-| **Windows** 10 and 11 | [**⬇ Setup.exe**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64-Setup.exe) | [ZIP, no install](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-win-x64.zip) |
-| **Mac** with an Apple chip | [**⬇ DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.dmg) | [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-arm64.zip) |
-| **Mac** with an Intel chip | [**⬇ DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.dmg) | [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-mac-x64.zip) |
-| **Linux** x64 | [**⬇ AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.AppImage) | [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.0/Pounce-1.0.0-linux-x64.tar.gz) · [Setup guide](docs/linux.md) |
+| **Windows** 10 and 11 | [**⬇ Setup.exe**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-win-x64-Setup.exe) | [ZIP, no install](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-win-x64.zip) |
+| **Mac** with an Apple chip | [**⬇ DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-arm64.dmg) | [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-arm64.zip) |
+| **Mac** with an Intel chip | [**⬇ DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-x64.dmg) | [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-x64.zip) |
+| **Linux** x64 | [**⬇ AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-linux-x64.AppImage) | [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-linux-x64.tar.gz) · [Setup guide](docs/linux.md) |
 
-[SHA-256 checksums](https://github.com/rmejie/pounce/releases/download/v1.0.0/SHA256SUMS) · [All releases](https://github.com/rmejie/pounce/releases)
+[SHA-256 checksums](https://github.com/rmejie/pounce/releases/download/v1.0.1/SHA256SUMS) · [All releases](https://github.com/rmejie/pounce/releases)
 
 The downloads aren’t signed yet, so your computer may stop them the first time.
 
