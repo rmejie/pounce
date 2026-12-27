@@ -16,16 +16,16 @@
 
 ## 다운로드
 
-[Pounce 1.0.1](https://github.com/rmejie/pounce/releases/tag/v1.0.1) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v1.0.1/SHA256SUMS) · [Linux / Omarchy](../linux.md)
+[Pounce 1.0.2](https://github.com/rmejie/pounce/releases/tag/v1.0.2) · [SHA-256](https://github.com/rmejie/pounce/releases/download/v1.0.2/SHA256SUMS) · [Linux / Omarchy](../linux.md)
 
 업데이트는 트레이나 **Settings → More → Updates**에서 확인하세요. Pounce는 하루에 한 번 GitHub에서 새 버전을 받고, 종료할 때 설치합니다. `tar.gz`는 직접 업데이트하세요.
 
 | OS | 다운로드 | 설치 |
 | --- | --- | --- |
-| Windows · x64 · 1.0.1 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-win-x64.zip) | 설치 파일을 실행합니다. ZIP은 폴더 전체를 압축 해제한 뒤 `Pounce.exe`를 실행합니다. |
-| macOS · Apple | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-arm64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-arm64.zip) | [macOS](../../README.md#download) |
-| macOS · Intel | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-x64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-mac-x64.zip) | [macOS](../../README.md#download) |
-| Linux · x64 | [**AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-linux-x64.AppImage) · [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.1/Pounce-1.0.1-linux-x64.tar.gz) | [Linux](../linux.md) |
+| Windows · x64 · 1.0.2 | [Setup EXE](https://github.com/rmejie/pounce/releases/download/v1.0.2/Pounce-1.0.2-win-x64-Setup.exe) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.2/Pounce-1.0.2-win-x64.zip) | 설치 파일을 실행합니다. ZIP은 폴더 전체를 압축 해제한 뒤 `Pounce.exe`를 실행합니다. |
+| macOS · Apple | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.2/Pounce-1.0.2-mac-arm64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.2/Pounce-1.0.2-mac-arm64.zip) | [macOS](../../README.md#download) |
+| macOS · Intel | [**DMG**](https://github.com/rmejie/pounce/releases/download/v1.0.2/Pounce-1.0.2-mac-x64.dmg) · [ZIP](https://github.com/rmejie/pounce/releases/download/v1.0.2/Pounce-1.0.2-mac-x64.zip) | [macOS](../../README.md#download) |
+| Linux · x64 | [**AppImage**](https://github.com/rmejie/pounce/releases/download/v1.0.2/Pounce-1.0.2-linux-x64.AppImage) · [tar.gz](https://github.com/rmejie/pounce/releases/download/v1.0.2/Pounce-1.0.2-linux-x64.tar.gz) | [Linux](../linux.md) |
 
 [GNOME / Wayland](../linux.md#gnome-on-wayland)
 

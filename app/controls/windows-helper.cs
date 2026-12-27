@@ -18,7 +18,7 @@ using System.Windows.Automation;
 
 [assembly: AssemblyTitle("Pounce screen controls")]
 [assembly: AssemblyProduct("Pounce")]
-[assembly: AssemblyVersion("1.0.1.0")]
+[assembly: AssemblyVersion("1.0.2.0")]
 
 public sealed class ControlInfo {
   public string id, role, name;

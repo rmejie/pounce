@@ -1,6 +1,6 @@
 # Linux and Omarchy
 
-The 1.0.1 Linux x64 downloads support **X11**, and **Omarchy with Hyprland** on one active display. On X11 with several displays, Pounce works on the one you’re using. You can also use the [GNOME desktop portal on Wayland](#gnome-on-wayland) or try a limited local mode on [niri and Sway](#niri-and-sway). Run it as your regular user.
+The 1.0.2 Linux x64 downloads support **X11**, and **Omarchy with Hyprland** on one active display. On X11 with several displays, Pounce works on the one you’re using. You can also use the [GNOME desktop portal on Wayland](#gnome-on-wayland) or try a limited local mode on [niri and Sway](#niri-and-sway). Run it as your regular user.
 
 ## 1. Install the desktop tools
 
@@ -23,7 +23,7 @@ For the tray icon, your desktop needs a status notifier host. To save an API key
 
 ## 2. Install Pounce
 
-Download the Linux x64 AppImage or tar.gz archive and `SHA256SUMS` from [Pounce 1.0.1](https://github.com/rmejie/pounce/releases/tag/v1.0.1). From your downloads folder, verify the file you downloaded.
+Download the Linux x64 AppImage or tar.gz archive and `SHA256SUMS` from [Pounce 1.0.2](https://github.com/rmejie/pounce/releases/tag/v1.0.2). From your downloads folder, verify the file you downloaded.
 
 ```sh
 sha256sum --check --ignore-missing SHA256SUMS
@@ -36,8 +36,8 @@ Check that the exact filename you downloaded shows `OK`. Choose one installation
 Keep the AppImage in a writable directory. Run these commands from that directory.
 
 ```sh
-chmod +x Pounce-1.0.1-linux-x64.AppImage
-./Pounce-1.0.1-linux-x64.AppImage
+chmod +x Pounce-1.0.2-linux-x64.AppImage
+./Pounce-1.0.2-linux-x64.AppImage
 ```
 
 The AppImage keeps itself up to date if it’s in a folder you can write to. Once a day, it gets new versions from GitHub and installs them when you quit. A message tells you before the first check. You can turn it off under **Settings → More → Updates**, or choose **Check for updates** there or in the tray. For the Omarchy bindings below, use the full path to the AppImage in place of `pounce`.
@@ -48,8 +48,8 @@ If your distribution can’t run AppImages, unpack the archive and link the exec
 
 ```sh
 mkdir -p ~/.local/opt ~/.local/bin
-tar -xzf Pounce-1.0.1-linux-x64.tar.gz -C ~/.local/opt
-ln -s ~/.local/opt/Pounce-1.0.1-linux-x64/pounce ~/.local/bin/pounce
+tar -xzf Pounce-1.0.2-linux-x64.tar.gz -C ~/.local/opt
+ln -s ~/.local/opt/Pounce-1.0.2-linux-x64/pounce ~/.local/bin/pounce
 ~/.local/bin/pounce
 ```
 

@@ -4,7 +4,9 @@
 
 The [latest release](https://github.com/rmejie/pounce/releases/latest) tells you what you can download. A change merged into `main` can still be waiting for a release.
 
-## Now · 1.0.1 and reliability
+## Now · 1.0.2 and reliability
+
+**1.0.2** types what you read aloud after you say “start dictation”, and makes room for another dictation app such as Wispr Flow in its text box.
 
 **1.0.1** works out what a request means before a model of yours in Ollama or LM Studio acts on it, and stops such a model when it repeats itself. It no longer pauses when Windows is slow to say which box has the keyboard. Speech takes far less time on an older PC.
 
