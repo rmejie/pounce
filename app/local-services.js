@@ -436,6 +436,9 @@ async function transcribe(wav, request, signal, language, tr) {
       "command.wav",
     );
     if (size) form.append("audio_ctx", size);
+    // Unsure about such a short window, Whisper guesses again up to five times.
+    // That takes far longer than the longer window, and hears no better.
+    if (size === quickWindow) form.append("temperature_inc", "0");
     form.append("response_format", report ? "verbose_json" : "json");
     form.append("temperature", "0");
     form.append("language", spoken);

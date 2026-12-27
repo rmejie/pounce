@@ -431,10 +431,12 @@ test("a slow computer believes a quick reading only for a fixed command or Stop"
   ]) {
     server.slow = true;
     const sizes = [];
+    const guesses = [];
     const text = await transcribe(
       clip,
       async (_, { body }) => {
         sizes.push(body.get("audio_ctx"));
+        guesses.push(body.get("temperature_inc"));
         return Response.json({
           text: sizes.length === 1 ? quick : "What is this?",
           language_probabilities: { en: 0.9 },
@@ -445,6 +447,8 @@ test("a slow computer believes a quick reading only for a fixed command or Stop"
     );
     assert.equal(sizes.length, readings, quick);
     assert.equal(sizes[0], "512");
+    // Whisper would read the same clip again and again when it's unsure.
+    assert.deepEqual(guesses, readings === 2 ? ["0", null] : ["0"]);
     if (readings === 2) {
       assert.equal(sizes[1], "896");
       assert.equal(text, "What is this");

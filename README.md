@@ -28,6 +28,7 @@ The downloads aren’t signed yet, so your computer may stop them the first time
 
 - **It types what you read aloud.** Click where the text goes, open Pounce and say “start dictation”. Say “stop dictation” when you’re done. [How dictation works](docs/commands.md#dictate-a-longer-text)
 - **It makes room for Wispr Flow.** Open Pounce’s text box and Flow’s words go in it. Nothing is sent until you press Enter.
+- **Short commands don’t get stuck on slow computers.** Pounce no longer lets Whisper guess again and again.
 
 ## New in 1.0.1
 

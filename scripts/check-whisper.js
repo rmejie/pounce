@@ -27,10 +27,27 @@ const folder = path.resolve(
     ),
 );
 
+// GitHub sometimes answers a shared build runner with an error page instead of
+// the file. Ask again a few times, and only ever use the exact recording.
+async function recording() {
+  let problem;
+  for (const wait of [0, 5000, 20000, 60000]) {
+    await delay(wait);
+    try {
+      const res = await fetch(sample.url);
+      const data = Buffer.from(await res.arrayBuffer());
+      if (createHash("sha256").update(data).digest("hex") === sample.sha256)
+        return data;
+      problem = `${res.status}, ${data.length} bytes`;
+    } catch (error) {
+      problem = error.message;
+    }
+    console.log("The recording didn’t arrive: " + problem);
+  }
+  throw Error("Couldn’t download the recording: " + problem);
+}
 async function main() {
-  const res = await fetch(sample.url);
-  const data = Buffer.from(await res.arrayBuffer());
-  assert.equal(createHash("sha256").update(data).digest("hex"), sample.sha256);
+  const data = await recording();
   const clip = "data:audio/wav;base64," + data.toString("base64");
   const stop = wave(
     readFileSync(path.join(__dirname, "../test/fixtures/stop-listening.pcm")),
