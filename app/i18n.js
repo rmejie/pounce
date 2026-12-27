@@ -48,6 +48,13 @@ const korean = {
     "먼저 “review workflow” 또는 “cancel workflow”를 입력하세요.",
   "Type “learn workflow” followed by a short name.":
     "“learn workflow” 뒤에 짧은 이름을 입력하세요.",
+  "Dictating. Say “stop dictation” to finish.":
+    "받아쓰는 중입니다. 끝내려면 “stop dictation”이라고 말하세요.",
+  "Dictation stopped. You took over.":
+    "받아쓰기를 멈췄습니다. 직접 조작하셨습니다.",
+  "Dictation ended": "받아쓰기를 끝냈습니다",
+  "Turn on the microphone, then say “start dictation”.":
+    "마이크를 켠 다음 “start dictation”이라고 말하세요.",
   "Type browser commands in the bar.":
     "브라우저 명령은 입력창에 직접 입력하세요.",
   Cancelled: "취소했습니다",
@@ -1006,6 +1013,12 @@ const simplifiedChinese = {
     "请先键入“review workflow”或“cancel workflow”。",
   "Type “learn workflow” followed by a short name.":
     "请键入“learn workflow”，后面加上简短名称。",
+  "Dictating. Say “stop dictation” to finish.":
+    "正在听写。说“stop dictation”即可结束。",
+  "Dictation stopped. You took over.": "听写已停止。你已接手操作。",
+  "Dictation ended": "听写已结束",
+  "Turn on the microphone, then say “start dictation”.":
+    "请先打开麦克风，然后说“start dictation”。",
   "Type browser commands in the bar.": "请在输入栏中键入浏览器命令。",
   Cancelled: "已取消",
   "Paused · Waiting for a new screen.": "已暂停 · 正在等待新画面。",
@@ -1957,6 +1970,12 @@ const traditionalChinese = {
     "請先鍵入「review workflow」或「cancel workflow」。",
   "Type “learn workflow” followed by a short name.":
     "請鍵入「learn workflow」，後面加上簡短名稱。",
+  "Dictating. Say “stop dictation” to finish.":
+    "正在聽寫。說「stop dictation」即可結束。",
+  "Dictation stopped. You took over.": "聽寫已停止。你已接手操作。",
+  "Dictation ended": "聽寫已結束",
+  "Turn on the microphone, then say “start dictation”.":
+    "請先開啟麥克風，然後說「start dictation」。",
   "Type browser commands in the bar.": "請在輸入列中鍵入瀏覽器指令。",
   Cancelled: "已取消",
   "Paused · Waiting for a new screen.": "已暫停 · 正在等候新畫面。",
@@ -2911,6 +2930,12 @@ const spanish = {
     "Escribe primero “review workflow” o “cancel workflow”.",
   "Type “learn workflow” followed by a short name.":
     "Escribe “learn workflow” seguido de un nombre corto.",
+  "Dictating. Say “stop dictation” to finish.":
+    "Dictado en curso. Di “stop dictation” para terminar.",
+  "Dictation stopped. You took over.": "Dictado detenido. Tomaste el control.",
+  "Dictation ended": "Dictado terminado",
+  "Turn on the microphone, then say “start dictation”.":
+    "Activa el micrófono y di “start dictation”.",
   "Type browser commands in the bar.":
     "Escribe los comandos del navegador en la barra.",
   Cancelled: "Cancelado",
@@ -3876,6 +3901,13 @@ const french = {
     "Écrivez d’abord « review workflow » ou « cancel workflow ».",
   "Type “learn workflow” followed by a short name.":
     "Écrivez « learn workflow » suivi d’un nom court.",
+  "Dictating. Say “stop dictation” to finish.":
+    "Dictée en cours. Dites « stop dictation » pour terminer.",
+  "Dictation stopped. You took over.":
+    "Dictée arrêtée. Vous avez repris la main.",
+  "Dictation ended": "Dictée terminée",
+  "Turn on the microphone, then say “start dictation”.":
+    "Activez le micro, puis dites « start dictation ».",
   "Type browser commands in the bar.":
     "Écrivez les commandes du navigateur dans la barre.",
   Cancelled: "Annulé",
@@ -4854,6 +4886,12 @@ const german = {
     "Tippe zuerst „review workflow“ oder „cancel workflow“.",
   "Type “learn workflow” followed by a short name.":
     "Tippe „learn workflow“ und danach einen kurzen Namen.",
+  "Dictating. Say “stop dictation” to finish.":
+    "Diktat läuft. Sag „stop dictation“, um es zu beenden.",
+  "Dictation stopped. You took over.": "Diktat gestoppt. Du hast übernommen.",
+  "Dictation ended": "Diktat beendet",
+  "Turn on the microphone, then say “start dictation”.":
+    "Schalte das Mikrofon ein und sag dann „start dictation“.",
   "Type browser commands in the bar.": "Tippe Browser-Befehle in die Leiste.",
   Cancelled: "Abgebrochen",
   "Paused · Waiting for a new screen.":
@@ -5843,6 +5881,13 @@ const portuguese = {
     "Digite primeiro “review workflow” ou “cancel workflow”.",
   "Type “learn workflow” followed by a short name.":
     "Digite “learn workflow” seguido de um nome curto.",
+  "Dictating. Say “stop dictation” to finish.":
+    "Ditado em andamento. Diga “stop dictation” para terminar.",
+  "Dictation stopped. You took over.":
+    "Ditado interrompido. Você assumiu o controle.",
+  "Dictation ended": "Ditado encerrado",
+  "Turn on the microphone, then say “start dictation”.":
+    "Ligue o microfone e diga “start dictation”.",
   "Type browser commands in the bar.":
     "Digite os comandos do navegador na barra.",
   Cancelled: "Cancelado",

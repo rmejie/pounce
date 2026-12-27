@@ -70,6 +70,10 @@ function noTranscript(client, pending) {
 // for the beginning of the next word to register.
 const thinkingBlocks = 60;
 const onsetBlocks = 4;
+// Dictation types at every short pause. After 15 seconds the next breath will
+// do, so the longest clip doesn't end in the middle of a word.
+const dictationBlocks = 35;
+const longReading = 750;
 const previewBlocks = 15;
 // Less sound than this, without any words in it, wasn't somebody speaking.
 const briefBlocks = 15;
@@ -104,6 +108,23 @@ class Speech {
     this.recognize = recognize;
     this.onPartial = onPartial;
     this.complete = complete;
+  }
+  // Everything said from here on goes to dictation instead of a request.
+  dictate(dictation) {
+    this.dictation = dictation;
+    this.held = false;
+    for (const { audio, pending } of this.late.splice(0))
+      dictation.add(audio, pending);
+  }
+  endDictation() {
+    this.dictation?.close();
+    this.dictation = null;
+  }
+  // How long a pause ends the clip.
+  get patience() {
+    if (!this.recognize) return this.pauseBlocks;
+    if (!this.dictation) return thinkingBlocks;
+    return this.parts.length > longReading ? this.pauseBlocks : dictationBlocks;
   }
   discardTranscript() {
     this.pending?.controller.abort();
@@ -242,7 +263,7 @@ class Speech {
     if (!pending.settled || pending.stale) return;
     const { text, error, last } = pending;
     if (text) {
-      if (this.complete(text)) this.end();
+      if (!this.dictation && this.complete(text)) this.end();
     } else if (last || error?.cause?.name === "TimeoutError") this.end();
     else this.hear(true);
   }
@@ -256,6 +277,7 @@ class Speech {
     const audio = wave(Buffer.concat(this.parts), this.rate);
     if (pending) pending.brief = this.sound < briefBlocks;
     this.clear();
+    if (this.dictation) return this.dictation.add(audio, pending);
     if (held) {
       const clip = { audio, pending, wordless };
       this.late.push(clip);
@@ -268,6 +290,7 @@ class Speech {
     this.submit(audio, pending);
   }
   reset() {
+    this.endDictation();
     this.clear();
     for (const { pending } of this.late) pending.controller.abort();
     this.late = [];
@@ -307,8 +330,11 @@ class Speech {
         const prefix = this.parts;
         // The work can end while its last interruption is still being read.
         this.held =
-          !!this.recognize && (this.working() || this.late.length > 0);
-        if (!this.held) this.start();
+          !this.dictation &&
+          !!this.recognize &&
+          (this.working() || this.late.length > 0);
+        // Reading on must not interrupt the typing of the words before.
+        if (!this.held && !this.dictation) this.start();
         this.parts = prefix;
         this.active = true;
         this.partialBlocks = 0;
@@ -319,7 +345,7 @@ class Speech {
       if (this.room.limit > 2 * this.limit) this.settle();
       this.loud = loud ? this.loud + 1 : 0;
       if (loud) this.sound++;
-      const limit = this.recognize ? thinkingBlocks : this.pauseBlocks;
+      const limit = this.patience;
       // Ignore brief noises in the middle of a pause. Near the end there
       // isn't time to distinguish a noise from the start of the next word,
       // so give the speaker the full pause again.

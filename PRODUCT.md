@@ -442,6 +442,10 @@ When detecting the start of a local request, Pounce limits how much a short nois
 
 **Which language you speak.** On **Automatic**, Pounce expects the language you spoke last, and at first the language of your computer. If a sentence sounds like another one, Pounce reads it again in that language. A short request can sound like almost any language: the small speech model takes “Abre Chrome” for Polish. So the languages your computer is set to count for more. Words that are common on a computer, such as “tab” and “browser”, help in English, Arabic, Hindi, Japanese and Korean, each only in its own language. [The results](docs/fast-voice.md#how-well-it-hears) are in the voice guide.
 
+**Dictation.** Click where the text should go, then say “start dictation” and read aloud. Pounce types each phrase at your next short pause. Say “stop dictation” when you’re done. It needs speech that is turned into text on this computer. The commands are in English for now, whatever language you dictate in. Line breaks aren’t typed, because in many apps they send the message.
+
+**Dictating with another app.** Tools such as Wispr Flow can write into the bar too. Press Ctrl and the Windows key while the bar is open and listening but hasn’t heard you yet. Pounce’s microphone goes off and the text field is ready. Pounce sends the text when you press Enter, or when that app does.
+
 **Stopping by voice.** When Whisper turns your speech into text locally, say “Stop” or “Stop listening” on its own. Pounce waits for the end of the sentence so you can still say “Stop the video”. During a spoken approval, “Stop” declines that action. Press **Stop** to end the session immediately, including when the AI hears you directly or speech recognition misses a word.
 
 ### Rules
@@ -464,6 +468,8 @@ When detecting the start of a local request, Pounce limits how much a short nois
 | **VOICE-14** | On **Automatic**, you can change languages from one request to the next. The languages your computer is set to only decide when it isn’t clear which one you spoke. A whole built-in command in the first reading also settles it. A language chosen in Settings is always the one that’s used. |
 | **VOICE-15** | An accent can turn “scroll down” into “eskroll down”. When a whole spoken request sounds like one of the 18 commands in [accents.js](app/accents.js), Pounce runs that command. This is only for speech on Automatic or English, and only for commands that move around or open something. A request that could close, change, send or delete something is never guessed from its sound. |
 | **VOICE-16** | **Settings → Voice → Microphone** lists the microphones. A chosen one is always used while it’s connected. On **Automatic**, Pounce starts with the system’s own. If that one is missing or delivers only zeros for a second, it tries the others and stays with the first that picks up sound. This only happens while listening is on, and the sound from trying them is measured in the bar and never kept or sent. |
+| **VOICE-17** | During dictation no words are a command or go to an AI, apart from “stop dictation”, “end dictation” and a standalone “stop”. Each phrase gets the same checks as a spoken `type`, without line breaks. It’s only typed in the window that got the first phrase. If you change windows or type yourself, or if speech fails, dictation ends and the microphone goes off, so the rest of the text can’t become commands. Stop drops what wasn’t typed yet. |
+| **VOICE-18** | Text that another app puts in the bar is only sent with Enter. A paste never sends itself. |
 
 ### Screens
 
@@ -480,7 +486,7 @@ When detecting the start of a local request, Pounce limits how much a short nois
 </tr>
 </table>
 
-**Code and tests.** [mics.js](app/mics.js) opens the microphone, [audio.js](app/audio.js) reads it, [speech.js](app/speech.js) notices where a sentence starts and ends, and [whisper.js](app/whisper.js) runs the speech program. [local-services.js](app/local-services.js) talks to it. Tests: [whisper](test/whisper.test.js), [accents](test/accents.test.js), [microphones](test/mics.test.js), [early transcription](test/early-transcription.test.js), [local services](test/local-services.test.js). [check-voice.js](scripts/check-voice.js) measures how well it hears spoken requests in a quiet and a noisy room.
+**Code and tests.** [mics.js](app/mics.js) opens the microphone, [audio.js](app/audio.js) reads it, [speech.js](app/speech.js) notices where a sentence starts and ends, and [whisper.js](app/whisper.js) runs the speech program. [dictation.js](app/dictation.js) types what you read aloud. [local-services.js](app/local-services.js) talks to it. Tests: [whisper](test/whisper.test.js), [accents](test/accents.test.js), [microphones](test/mics.test.js), [early transcription](test/early-transcription.test.js), [dictation](test/dictation.test.js), [local services](test/local-services.test.js). [check-voice.js](scripts/check-voice.js) measures how well it hears spoken requests in a quiet and a noisy room.
 
 ## Built-in commands
 
@@ -491,7 +497,7 @@ Pounce understands many short requests by itself. They run at once, don’t need
 | Apps and folders | `open calculator`, `open browser`, `open downloads` |
 | Moving around | `scroll down`, `a little more`, `scroll to the top`, `switch apps` |
 | Browsers | `new tab`, `next tab`, `find on page`, `zoom in`, `go back` |
-| Text | `select all`, `copy selection`, `bold the selection`, `type Hello` |
+| Text | `select all`, `copy selection`, `bold the selection`, `type Hello`. By voice also “start dictation” |
 | Clicking | `click`, `double click`, `right click`, where your mouse is |
 | The screen | `screenshot`, `record 3`, `label Look here` |
 | Finding things | `point to the Search button`, `show numbers` |

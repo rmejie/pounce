@@ -55,6 +55,7 @@ const {
   whisperLanguage,
 } = require("./languages");
 const { LocalCommands, folders, programs, validate } = require("./commands");
+const { Dictation, startsDictation } = require("./dictation");
 const { windowsApps, openWindowsApp } = require("./windows-apps");
 const Live = require("./realtime");
 const { Gemini } = require("./gemini");
@@ -2743,6 +2744,10 @@ async function execute(steps, localOnly, resolveStep, checkCapture, progress) {
     // An AI's text there would open Windows Search.
     if (!localOnly && a === "type" && driver.passing?.(target))
       throw Error(needsFocus);
+    // Dictation stays in the window where it began.
+    const { dictation } = live?.speech ?? {};
+    if (dictation && target && target !== (dictation.target ??= target))
+      throw Error("Paused · The target changed. Ask again.");
     // A redraw or wait after typing must not hand the next key to a new
     // X11 window. A click, launch or key can intentionally change focus.
     if (typedIn && target && target !== typedIn)
@@ -3302,6 +3307,10 @@ function connect() {
         request = undefined;
         return tr("Type browser commands in the bar.");
       }
+      if (startsDictation(text)) {
+        startDictation(live);
+        return tr("Dictating. Say “stop dictation” to finish.");
+      }
       rememberRequest(text);
       acted = false;
       if (!isWorkflow(text)) return undefined;
@@ -3638,6 +3647,36 @@ ipcMain.on("warm", () => {
     // Reported when they send the request.
   }
 });
+// Each phrase takes the path of a spoken “type …”, with the same checks. If
+// anything goes wrong the microphone goes off too. Otherwise the rest of the
+// text would be taken for commands.
+function startDictation(client) {
+  // Carry on must not repeat the request from before.
+  request = undefined;
+  acted = false;
+  numbers.clear();
+  shortcuts.reset();
+  new Dictation(client.speech, {
+    type: async (text) => {
+      busy = true;
+      ui("busy", true);
+      await client.act([{ action: "type", text }], true);
+      const unclear = guard.unverified;
+      // Back to listening, without a message for each phrase.
+      finish("", "missed");
+      if (unclear) stop();
+    },
+    end: () => finish(tr("Dictation ended")),
+    stop,
+    fail: ({ message }) => {
+      if (!message.startsWith("Paused · ") && message !== needsFocus)
+        return stop(message);
+      // Carry on would listen for commands, not go on with the text.
+      stop();
+      end("note", tr("Dictation stopped. You took over."));
+    },
+  });
+}
 function runWorkflow(input, voice, failed) {
   shortcuts.reset();
   numbers.clear();
@@ -3942,6 +3981,11 @@ ipcMain.on("command", (event, input, editor) => {
   if (waylandOnly) return waylandCommand(event, input);
   const handled = manageLearning(input, editor);
   if (handled) return handled;
+  if (startsDictation(input))
+    return end(
+      "note",
+      tr("Turn on the microphone, then say “start dictation”."),
+    );
   const task = desktopCommand(input);
   if (task) return computerCommand(task);
   const command = browserCommand(input);

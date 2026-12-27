@@ -23,6 +23,15 @@ open downloads
 
 Spoken English can include “Hey Pounce”, “Can you”, “Could you” and “please”. For example, try “Hey Pounce, can you open Chrome?” The greeting is optional. It won't turn the microphone on. An accent is fine too: if a whole spoken request sounds like a simple command such as “scroll down” or “new tab”, Pounce runs it. For other languages, see the exact local phrases for [scrolling and opening](../app/phrases.json) and for [tabs, copying and more](../app/phrase-commands.json), or choose a [translated README](languages/README.md).
 
+## Dictate a longer text
+
+1. Click where the text should go.
+2. Open Pounce and say “start dictation”.
+3. Read aloud. Pounce types each phrase at your next short pause.
+4. Say “stop dictation”.
+
+Everything in between is typed, even “scroll down”. If you click another window or type yourself, dictation stops and so does the microphone. Line breaks aren't typed. This needs speech that is turned into text on your computer.
+
 ## Keep other windows private
 
 Turn on **Settings → More → One window only**. Focus the app window, open the bar with your keyboard shortcut, then type `use this window`. After “Using this window only”, type a request. To switch windows, select another with the same steps. If a window moves, loses focus or closes, select it again. Stop clears the selection. The restriction stays on until you turn it off in Settings.

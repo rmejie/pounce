@@ -509,21 +509,37 @@ async function listenOnOpen() {
 }
 // Typing instead of speaking goes into the bar and stops listening.
 function typeInstead(e) {
-  const paused = mode === "paused";
-  if (!waiting && !paused && !(mode === "listening" && !said)) return;
+  if (!waiting && mode !== "paused" && !(mode === "listening" && !said)) return;
+  // Wispr Flow starts with Ctrl and the Windows key. Pounce would hear the same
+  // words, and hand the keyboard back before Flow pastes them.
+  const elsewhere =
+    e.ctrlKey && e.metaKey && ["Control", "Meta", " "].includes(e.key);
+  if (elsewhere) return writeInstead("");
   if (e.metaKey || e.ctrlKey || e.altKey || [...e.key].length !== 1) return;
   if (e.key === " " && e.target.closest?.("button")) return;
   e.preventDefault();
+  writeInstead(e.key);
+}
+function writeInstead(text) {
+  const paused = mode === "paused";
   if (paused) show("idle");
   // After a pause the microphone can still be on.
   if (!paused || voice) {
     reset();
     sky.send("stop");
   }
-  input.value += e.key;
+  input.value += text;
   refresh();
   input.focus();
 }
+// The field is hidden while listening, so a paste has nowhere to go by itself.
+document.onpaste = (e) => {
+  if (!waiting && !["listening", "paused"].includes(mode)) return;
+  const text = e.clipboardData?.getData("text/plain").replace(/\s+/g, " ");
+  if (!text?.trim()) return;
+  e.preventDefault();
+  writeInstead(text);
+};
 closeReply.onclick = () => {
   if (closeReply.hidden || $("sheet").dataset.kind !== "reply") return;
   closeSheet();

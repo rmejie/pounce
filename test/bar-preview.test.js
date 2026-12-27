@@ -162,6 +162,15 @@ function loadBar(options = {}) {
     buttons: () => get("sheet").children.at(-1).children,
     ui: (name, data) => emit(name, data),
     key: (event) => sandbox.document.onkeydown(event),
+    // Whether the bar put the text in the field itself.
+    paste: (words) => {
+      let taken = false;
+      sandbox.document.onpaste({
+        clipboardData: { getData: () => words },
+        preventDefault: () => (taken = true),
+      });
+      return taken;
+    },
     submit: () => get("command").onsubmit({ preventDefault() {} }),
   };
 }
@@ -1216,4 +1225,36 @@ test("pointing at the bar shows Settings without moving the microphone", async (
   get("prompt").value = "scroll down";
   get("prompt").oninput();
   assert.equal(bar.style.width, "320px");
+});
+
+test("starting Wispr Flow in the listening bar stops Pounce's microphone and shows the field", async () => {
+  const { active, get, key, sent, ui } = loadBar();
+  await ui("listen");
+  await new Promise(setImmediate);
+  assert.equal(get("prompt").hidden, true);
+  const press = (name, held = {}) =>
+    key({ key: name, target: get("bar"), preventDefault() {}, ...held });
+  press("Control", { ctrlKey: true });
+  assert.equal(get("prompt").hidden, true);
+  press("Meta", { ctrlKey: true, metaKey: true });
+  assert.equal(get("prompt").hidden, false);
+  assert.equal(get("prompt").value, "");
+  assert.equal(active(), get("prompt"));
+  assert.deepEqual(sent.at(-1), ["stop"]);
+});
+
+test("a paste into the listening bar goes into the field and is not sent", async () => {
+  const { get, paste, sent, ui } = loadBar();
+  await ui("listen");
+  await new Promise(setImmediate);
+  assert.equal(paste("open Gmail\nand write an email"), true);
+  assert.equal(get("prompt").value, "open Gmail and write an email");
+  assert.equal(get("prompt").hidden, false);
+  assert.deepEqual(sent.at(-1), ["stop"]);
+  assert.equal(
+    sent.some(([name]) => name === "command"),
+    false,
+  );
+  // The field takes a paste by itself.
+  assert.equal(paste("again"), false);
 });
