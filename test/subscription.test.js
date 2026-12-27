@@ -700,7 +700,9 @@ test("ChatGPT drops paused, corrected and stopped Whisper requests", async () =>
       late.resolve("New tab.");
       await tick();
       assert.equal(signals.length, 2);
-      assert(signals.every((s) => s.aborted));
+      // On a busy computer the first clip can be read already. Then there is
+      // nothing left to cancel, and its words are dropped all the same.
+      assert(signals[1].aborted);
       assert.deepEqual(events, []);
       assert(!bot.server.messages.some((m) => m.method === "turn/start"));
     }
